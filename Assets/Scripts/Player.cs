@@ -51,7 +51,9 @@ public class Player : MonoBehaviour
             if (Physics.Raycast(Center, new Vector3(moveInput.x, 0f, moveInput.y), out RaycastHit hit, Mathf.Infinity, 1)
                 && hit.transform.TryGetComponent(out GridTile gridTile) && gridTile.walkable)
             {
-                transform.rotation = Quaternion.LookRotation(gridTile.transform.position - transform.position, Vector3.up);
+                Vector3 dirToGridTile = gridTile.transform.position - transform.position;
+                dirToGridTile.y = 0f;
+                transform.rotation = Quaternion.LookRotation(dirToGridTile, Vector3.up);
                 rb.rotation = transform.rotation;
                 StartCoroutine(MoveToTile(gridTile));
             }
@@ -68,9 +70,9 @@ public class Player : MonoBehaviour
             {
                 InteractableObject interactableObject = interactableObjects[i];
                 Vector3 dirToInteractable = Vector3.Normalize(interactableObject.transform.position - transform.position);
-                float dst = System.MathF.Round(Vector3.SqrMagnitude(dirToInteractable), 2);
+                float dst = Vector3.Distance(transform.position, interactableObject.transform.position);
                 float dot = Vector3.Dot(dirToInteractable, transform.forward);
-                interactableObject.SetGraphicsTransparency(dot);
+                interactableObject.SetGraphicsTransparency(1f / (dst * Mathf.Max(transform.localScale.x, transform.localScale.y, transform.localScale.z)));
                 if (dst < closestInteractableDst)
                 {
                     closestInteractableDst = dst;
