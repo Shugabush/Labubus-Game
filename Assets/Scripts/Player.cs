@@ -84,6 +84,8 @@ public class Player : MonoBehaviour
                     targetInteractableIndex = i;
                 }
             }
+            Vector3 dirToTargetInteractable = Vector3.Normalize(interactableObjects[targetInteractableIndex].transform.position - transform.position);
+            closestInteractableDot = Vector3.Dot(dirToTargetInteractable, transform.forward);
             if (closestInteractableDot < interactAngleThreshold)
             {
                 targetInteractableObject = interactableObjects[targetInteractableIndex];

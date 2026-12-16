@@ -6,7 +6,6 @@ using UnityEngine.UI;
 public class InteractableObject : MonoBehaviour
 {
     // Assign these in the inspector
-    [SerializeField] InputActionReference interactAction;
     [SerializeField] UnityEvent<Player> onInteracted = new UnityEvent<Player>();
     [SerializeField] Graphic[] interactGraphics = new Graphic[0];
 
